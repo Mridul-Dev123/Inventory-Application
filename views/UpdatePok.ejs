@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Pokemon</title>
+</head>
+
+<body>
+    <h1>Edit Pokemon <%= pokemon.name %>
+    </h1>
+
+    <form method="post" action="/pok/<%= pokemon.id %>/update">
+
+        <label for="pokName">Name</label>
+        <input type="text" name="pokName" id="pokName" value="<%= pokemon.name %>" />
+
+        <label for="type">Select Type</label>
+        <select name="type" id="type" required>
+            <% allTypes.forEach(ty=> { %>
+                <option value="<%= ty.type %>" <%=ty.type===pokemon.type ? 'selected' : '' %>>
+                    <%= ty.type %>
+                </option>
+                <% }) %>
+        </select>
+
+        <label for="imgUrl">Image link</label>
+        <input type="text" name="imgUrl" id="imgUrl" value="<%= pokemon.imgurl %>" required />
+
+        <button type="submit" style="background-color: aliceblue; color: black;">Update <%= pokemon.name %></button>
+
+    </form>
+
+</body>
+
+</html>

@@ -1,0 +1,18 @@
+  <form method="post" action="/addPokemon">
+       <label for="pokName">Name</label>
+       <input type="text" name="pokName" id="pokName" required/>
+        <label for="type"> Select Type</label>
+        <select name="type" id="type" required>
+              <option value="">--Select--</option>
+              <% types.forEach(ty=>{ %>
+               <option value="<%= ty.type %>"><%= ty.type %></option>
+            
+               <% }) %> 
+               
+        </select>
+        <label for="imgUrl">Image link</label>
+               <input type="text" name="imgUrl" id="imgUrl" required/>
+
+        <button type="submit" style="background-color: aliceblue; color :black;">Add pokemon</button>
+    </form>
+    

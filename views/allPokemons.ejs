@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .pokClass{
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+     <% if(typeof showPok !== 'undefined' && showPok){ %>
+        <%- include('utils/addPokemon',{types}) %>
+      <%    }  else {%>
+       <button onclick="window.location.href='/addPok'">Add new Pokemon</button>     
+      <% } %>
+     <button onclick="window.location.href='/'">Show Types</button> 
+    <% rows.forEach((po)=>{ %>
+       <li class="pokClass" onclick="window.location.href='/pok/<%= po.id%>'"><img src="<%= po.imgurl %>" alt="Image of type <%= po.name %>">
+        <%= po.name %> </li>
+        <div>Type: <%=po.type %></div>
+        
+     <% }) %>
+</body>
+</html>

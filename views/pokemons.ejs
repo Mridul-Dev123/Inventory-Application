@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <button onclick="window.location.href='/pokemon'">Show Pokemons</button>
+    <button onclick="window.location.href='/'">Show Types</button>
+
+    <img src='<%= rows.imgurl %>'>
+    <div>Name: <%=rows.name %>
+    </div>
+    <div>Type: <%=rows.type %>
+    </div>
+    <button onclick="window.location.href='/pok/<%= id %>/update'"> Update</button>
+    <button onclick="window.location.href='/pok/<%= id %>/delete'"> delete</button>
+    
+</body>
+
+</html>

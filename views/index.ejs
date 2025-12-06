@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+       .typeSpace{
+         display: grid;
+         grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+         gap:10px;
+       }  
+       body{
+         color:aliceblue;
+         background-color: #121212;
+       }
+      .typeImg{
+         max-height: 200px;
+         max-width: 200px;
+         background-position: center;
+          background-size: cover;
+      }
+
+    </style>
+</head>
+<body>
+   
+    <div>
+
+      <% if(typeof showType !== 'undefined' && showType){ %>
+        <%- include('utils/addType') %>
+      <%    }  else {%>
+       
+        <button onclick="window.location.href='/addType'">Add new Type</button>     
+      <% } %>
+
+      <button onclick="window.location.href='/pokemon'">Show Pokemons</button> 
+      
+    </div>
+    <div class="typeSpace">
+      <ul>
+    <% pok.forEach((po)=>{ %>
+       <li><img src="<%= po.imgurl %>" alt="Image of type <%= po.type %>" class="typeImg">
+        <%= po.type %> </li>
+     <% }) %>
+     </ul>
+     </div>
+</body>
+</html>
